@@ -1,14 +1,13 @@
 // POST /api/lead — BC Rides pre-approval form.
 //
-// Verifies Cloudflare Turnstile, validates the fields, and emails the lead to the
-// group inbox through Cloudflare Email Sending (REST API). AutoCorp routing picks it up from there.
+// Verifies Cloudflare Turnstile, validates the fields, and emails the lead to info@bcrides.com
+// through the bcrides-mailer Worker (service binding MAILER, Email Sending binding).
+// Fallback if MAILER isn't bound: the Email Sending REST API with CF_ACCOUNT_ID + CF_EMAIL_TOKEN.
 //
 // Pages project > Settings > Variables and Secrets:
 //   TURNSTILE_SECRET   Turnstile secret key (site key goes in config.json → turnstile_site_key)
-//   CF_ACCOUNT_ID      Cloudflare account ID
-//   CF_EMAIL_TOKEN     API token with Email Sending permission
-//   LEAD_TO            Group inbox, comma-separated if more than one
-//   LEAD_FROM          Sender address on an Email Sending domain: leads@bcrides.com
+//   MAILER             Service binding to the bcrides-mailer Worker (Settings > Bindings)
+//   (fallback only) CF_ACCOUNT_ID, CF_EMAIL_TOKEN, LEAD_TO, LEAD_FROM
 //
 // No SIN, date of birth or banking details are collected here; the full credit
 // application happens with the dealership after first contact.
@@ -49,7 +48,7 @@ export async function onRequestPost({ request, env }) {
   lead.consent_recorded = received;
   lead.consent_text = "Contact: I agree to be contacted by Terrace Chrysler Ltd. (BC Rides) by phone, text and email about my application. Credit: I understand a credit application requires a credit check that may affect my credit score, and I agree to be contacted to complete that application.";
 
-  if (!env.CF_ACCOUNT_ID || !env.CF_EMAIL_TOKEN || !env.LEAD_TO || !env.LEAD_FROM) {
+  if (!env.MAILER && !(env.CF_ACCOUNT_ID && env.CF_EMAIL_TOKEN && env.LEAD_TO && env.LEAD_FROM)) {
     return json({ error: "not_configured" }, 503);
   }
 
@@ -80,18 +79,27 @@ export async function onRequestPost({ request, env }) {
     .map(([k, v]) => `<tr><td style="border:1px solid #ddd;background:#f6f3f0"><b>${esc(k)}</b></td><td style="border:1px solid #ddd">${esc(v)}</td></tr>`)
     .join("")}</table><p style="font-family:Arial,sans-serif;font-size:12px;color:#666">Consent wording: ${esc(lead.consent_text)}</p>`;
 
-  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      to: env.LEAD_TO.split(",").map((s) => s.trim()).filter(Boolean),
-      from: { address: env.LEAD_FROM, name: "BC Rides" },
-      reply_to: lead.email,
-      subject: `BC Rides lead: ${lead.first_name} ${lead.last_name} (${lead.city})`,
-      html,
-      text,
-    }),
-  }).catch(() => null);
+  const subject = `BC Rides lead: ${lead.first_name} ${lead.last_name} (${lead.city})`;
+  let res;
+  if (env.MAILER) {
+    // Preferred: the bcrides-mailer Worker (service binding) sends via the Email Sending binding, no API token needed.
+    res = await env.MAILER.fetch("https://mailer/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subject, html, text, replyTo: lead.email }),
+    }).catch(() => null);
+  } else {
+    res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: env.LEAD_TO.split(",").map((s) => s.trim()).filter(Boolean),
+        from: { address: env.LEAD_FROM, name: "BC Rides" },
+        reply_to: lead.email,
+        subject, html, text,
+      }),
+    }).catch(() => null);
+  }
   if (!res || !res.ok) return json({ error: "send_failed" }, 502);
   return json({ ok: true });
 }
