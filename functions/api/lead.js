@@ -8,7 +8,7 @@
 //   CF_ACCOUNT_ID      Cloudflare account ID
 //   CF_EMAIL_TOKEN     API token with Email Sending permission
 //   LEAD_TO            Group inbox, comma-separated if more than one
-//   LEAD_FROM          Sender on an Email Sending domain, e.g. leads@bcrides.com
+//   LEAD_FROM          Sender address on an Email Sending domain: leads@bcrides.com
 //
 // No SIN, date of birth or banking details are collected here; the full credit
 // application happens with the dealership after first contact.
@@ -85,7 +85,8 @@ export async function onRequestPost({ request, env }) {
     headers: { Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       to: env.LEAD_TO.split(",").map((s) => s.trim()).filter(Boolean),
-      from: env.LEAD_FROM,
+      from: { address: env.LEAD_FROM, name: "BC Rides" },
+      reply_to: lead.email,
       subject: `BC Rides lead: ${lead.first_name} ${lead.last_name} (${lead.city})`,
       html,
       text,

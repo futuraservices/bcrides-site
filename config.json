@@ -1,9 +1,9 @@
 {
   "base_url": "https://bcrides.com",
   "year": 2026,
-  "ga4_id": "",
-  "clarity_id": "",
-  "turnstile_site_key": "",
+  "ga4_id": "G-LD5CLTKFBZ",
+  "clarity_id": "zmfod4rcm5",
+  "turnstile_site_key": "0x4AAAAAAGbqt5mnQ7SxTBBC",
   "dealer": {
     "legal_name": "Terrace Chrysler Ltd.",
     "dealer_number": "5958",
@@ -15,23 +15,71 @@
     "website": "https://www.terracechrysler.com/"
   },
   "cities": [
-    {"name": "Terrace", "path": "/bad-credit-car-loans-terrace/"},
-    {"name": "Kitimat", "path": "/bad-credit-car-loans-kitimat/"},
-    {"name": "Prince Rupert", "path": "/bad-credit-car-loans-prince-rupert/"},
-    {"name": "Smithers", "path": "/bad-credit-car-loans-smithers/"},
-    {"name": "The Hazeltons", "path": "/bad-credit-car-loans-hazelton/"},
-    {"name": "Nass Valley", "path": "/bad-credit-car-loans-nass-valley/"},
-    {"name": "Haida Gwaii", "path": "/bad-credit-car-loans-haida-gwaii/"},
-    {"name": "Burns Lake", "path": "/bad-credit-car-loans-burns-lake/"}
+    {
+      "name": "Terrace",
+      "path": "/bad-credit-car-loans-terrace/"
+    },
+    {
+      "name": "Kitimat",
+      "path": "/bad-credit-car-loans-kitimat/"
+    },
+    {
+      "name": "Prince Rupert",
+      "path": "/bad-credit-car-loans-prince-rupert/"
+    },
+    {
+      "name": "Smithers",
+      "path": "/bad-credit-car-loans-smithers/"
+    },
+    {
+      "name": "The Hazeltons",
+      "path": "/bad-credit-car-loans-hazelton/"
+    },
+    {
+      "name": "Nass Valley",
+      "path": "/bad-credit-car-loans-nass-valley/"
+    },
+    {
+      "name": "Haida Gwaii",
+      "path": "/bad-credit-car-loans-haida-gwaii/"
+    },
+    {
+      "name": "Burns Lake",
+      "path": "/bad-credit-car-loans-burns-lake/"
+    }
   ],
   "guides": [
-    {"name": "How to get a car loan with bad credit", "path": "/how-to-get-a-car-loan-with-bad-credit-bc/"},
-    {"name": "What you need to get approved", "path": "/car-loan-requirements-bc/"},
-    {"name": "Bad credit car loan interest rates", "path": "/bad-credit-car-loan-interest-rates-bc/"},
-    {"name": "Rebuild your credit with a car loan", "path": "/rebuild-credit-with-a-car-loan/"},
-    {"name": "Car loans after a consumer proposal or bankruptcy", "path": "/car-loan-after-consumer-proposal-or-bankruptcy/"},
-    {"name": "First car loan with no credit", "path": "/first-car-loan-no-credit/"},
-    {"name": "Car loans for newcomers to Canada", "path": "/newcomer-car-loans-bc/"},
-    {"name": "Self-employed and seasonal workers", "path": "/car-loans-self-employed-seasonal-workers/"}
+    {
+      "name": "How to get a car loan with bad credit",
+      "path": "/how-to-get-a-car-loan-with-bad-credit-bc/"
+    },
+    {
+      "name": "What you need to get approved",
+      "path": "/car-loan-requirements-bc/"
+    },
+    {
+      "name": "Bad credit car loan interest rates",
+      "path": "/bad-credit-car-loan-interest-rates-bc/"
+    },
+    {
+      "name": "Rebuild your credit with a car loan",
+      "path": "/rebuild-credit-with-a-car-loan/"
+    },
+    {
+      "name": "Car loans after a consumer proposal or bankruptcy",
+      "path": "/car-loan-after-consumer-proposal-or-bankruptcy/"
+    },
+    {
+      "name": "First car loan with no credit",
+      "path": "/first-car-loan-no-credit/"
+    },
+    {
+      "name": "Car loans for newcomers to Canada",
+      "path": "/newcomer-car-loans-bc/"
+    },
+    {
+      "name": "Self-employed and seasonal workers",
+      "path": "/car-loans-self-employed-seasonal-workers/"
+    }
   ]
 }
