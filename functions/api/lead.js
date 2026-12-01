@@ -1,0 +1,107 @@
+// POST /api/lead — BC Rides pre-approval form.
+//
+// Verifies Cloudflare Turnstile, validates the fields, and emails the lead to the
+// group inbox through Cloudflare Email Sending (REST API). AutoCorp routing picks it up from there.
+//
+// Pages project > Settings > Variables and Secrets:
+//   TURNSTILE_SECRET   Turnstile secret key (site key goes in config.json → turnstile_site_key)
+//   CF_ACCOUNT_ID      Cloudflare account ID
+//   CF_EMAIL_TOKEN     API token with Email Sending permission
+//   LEAD_TO            Group inbox, comma-separated if more than one
+//   LEAD_FROM          Sender on an Email Sending domain, e.g. leads@bcrides.com
+//
+// No SIN, date of birth or banking details are collected here; the full credit
+// application happens with the dealership after first contact.
+
+const REQUIRED = ["first_name", "last_name", "phone", "email", "city", "vehicle", "credit", "employment", "income", "consent_contact", "consent_credit"];
+const MAX = 400;
+
+export async function onRequestPost({ request, env }) {
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return json({ error: "bad_request" }, 400);
+  }
+  if (form.get("company")) return json({ ok: true }); // honeypot: pretend success
+
+  if (env.TURNSTILE_SECRET) {
+    const ts = new FormData();
+    ts.append("secret", env.TURNSTILE_SECRET);
+    ts.append("response", form.get("cf-turnstile-response") || "");
+    ts.append("remoteip", request.headers.get("CF-Connecting-IP") || "");
+    const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: ts })
+      .then((r) => r.json()).catch(() => ({ success: false }));
+    if (!v.success) return json({ error: "turnstile" }, 400);
+  }
+
+  const lead = {};
+  for (const [k, v] of form.entries()) {
+    if (k === "cf-turnstile-response" || k === "company") continue;
+    lead[k] = String(v).trim().slice(0, MAX);
+  }
+  const missing = REQUIRED.filter((k) => !lead[k]);
+  if (missing.length) return json({ error: "missing", fields: missing }, 400);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return json({ error: "email" }, 400);
+  if ((lead.phone.match(/\d/g) || []).length < 10) return json({ error: "phone" }, 400);
+
+  const received = new Date().toISOString();
+  lead.consent_recorded = received;
+  lead.consent_text = "Contact: I agree to be contacted by Terrace Chrysler Ltd. (BC Rides) by phone, text and email about my application. Credit: I understand a credit application requires a credit check that may affect my credit score, and I agree to be contacted to complete that application.";
+
+  if (!env.CF_ACCOUNT_ID || !env.CF_EMAIL_TOKEN || !env.LEAD_TO || !env.LEAD_FROM) {
+    return json({ error: "not_configured" }, 503);
+  }
+
+  const rows = [
+    ["Name", `${lead.first_name} ${lead.last_name}`],
+    ["Phone", lead.phone],
+    ["Email", lead.email],
+    ["Community", lead.city],
+    ["Vehicle wanted", lead.vehicle],
+    ["Monthly budget", lead.budget || "—"],
+    ["Down payment", lead.down || "—"],
+    ["Trade-in", lead.trade || "—"],
+    ["Credit situation", lead.credit],
+    ["Employment", lead.employment],
+    ["Time at job", lead.job_time || "—"],
+    ["Monthly income (before tax)", lead.income],
+    ["Best time to call", lead.best_time || "—"],
+    ["Notes", lead.notes || "—"],
+    ["Contact consent", lead.consent_contact ? "Yes" : "No"],
+    ["Credit check acknowledged", lead.consent_credit ? "Yes" : "No"],
+    ["Consent recorded", received],
+    ["Source page", lead.referrer || "—"],
+    ["UTM", [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ") || "—"],
+  ];
+  const text = "New BC Rides pre-approval\n\n" + rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nConsent wording: ${lead.consent_text}\n`;
+  const html = `<h2 style="font-family:Arial,sans-serif">New BC Rides pre-approval</h2>
+<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="border:1px solid #ddd;background:#f6f3f0"><b>${esc(k)}</b></td><td style="border:1px solid #ddd">${esc(v)}</td></tr>`)
+    .join("")}</table><p style="font-family:Arial,sans-serif;font-size:12px;color:#666">Consent wording: ${esc(lead.consent_text)}</p>`;
+
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      to: env.LEAD_TO.split(",").map((s) => s.trim()).filter(Boolean),
+      from: env.LEAD_FROM,
+      subject: `BC Rides lead: ${lead.first_name} ${lead.last_name} (${lead.city})`,
+      html,
+      text,
+    }),
+  }).catch(() => null);
+  if (!res || !res.ok) return json({ error: "send_failed" }, 502);
+  return json({ ok: true });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
