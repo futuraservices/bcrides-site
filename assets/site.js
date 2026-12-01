@@ -55,8 +55,12 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.j && res.j.error || 'error');
-        if (window.gtag) gtag('event', 'generate_lead', { form: 'preapproval' });
-        location.href = '/thank-you/';
+        // Let GA4 send generate_lead before leaving the page (beacon + callback, 1.2 s fallback).
+        var done = false, go = function () { if (!done) { done = true; location.href = '/thank-you/'; } };
+        if (window.gtag) {
+          gtag('event', 'generate_lead', { form: 'preapproval', transport_type: 'beacon', event_callback: go });
+          setTimeout(go, 1200);
+        } else go();
       })
       .catch(function (x) {
         btn.disabled = false; btn.textContent = 'Submit my pre-approval';
