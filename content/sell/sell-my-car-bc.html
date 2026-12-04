@@ -53,7 +53,7 @@ side: sell
 </ul>
 
 <h2 id="offer">Get your offer</h2>
-<form id="sellform" class="form-card" novalidate>
+<form id="sellform" class="form-card" method="post" action="/api/sell" enctype="multipart/form-data">
   <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
   <h3 style="margin-top:0">About you</h3>
@@ -110,6 +110,7 @@ side: sell
   {{TURNSTILE}}
   <div class="form-nav"><span></span><button class="btn" type="submit">Get my offer</button></div>
   <p class="form-error" role="alert"></p>
+  <noscript><p class="small">Photos can only be attached with JavaScript turned on. Your details will still be sent.</p></noscript>
   <p class="small">Don't include loan or bank account numbers. See our <a href="/privacy-policy/">privacy policy</a>.</p>
 </form>
 

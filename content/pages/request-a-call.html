@@ -10,7 +10,7 @@ template: form
   <p class="lede">Answer a few questions, with no credit check, and Stuart will call or text you to talk through your options. Ready now? <a href="/get-pre-approved/" style="color:#fff">Get pre-approved instead</a>.</p>
 </div></section>
 <section class="form-page"><div class="wrap form-layout">
-<form id="preapproval" class="form-card" novalidate>
+<form id="preapproval" class="form-card" method="post" action="/api/lead" novalidate>
   <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
   <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="referrer">

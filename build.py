@@ -20,13 +20,21 @@ become FAQPage JSON-LD automatically.
 
 Run: python3 build.py   (Cloudflare Pages build command; output directory: site)
 """
-import html, json, re, shutil
+import hashlib, html, json, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
 SITE = json.loads((ROOT / "config.json").read_text())
 BASE = SITE["base_url"].rstrip("/")
+
+
+def asset_v(name):
+    return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:10]
+
+
+V_CSS = asset_v("site.css")
+V_JS = asset_v("site.js")
 
 
 def parse(path):
@@ -227,7 +235,7 @@ def render(meta, pages_by_path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
 {schema(meta, crumbs)}
 </head>
 <body>
@@ -245,7 +253,7 @@ def render(meta, pages_by_path):
 {main}
 </main>
 {footer()}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={V_JS}" defer></script>
 </body>
 </html>
 '''

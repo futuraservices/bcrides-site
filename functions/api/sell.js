@@ -9,7 +9,7 @@ const MAX = 600;
 const MAX_PHOTOS = 4;
 const MAX_PHOTO_B64 = 1_600_000; // ~1.2 MB per photo after browser resize
 
-export async function onRequestPost({ request, env }) {
+async function handle({ request, env }) {
   let form;
   try {
     form = await request.formData();
@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
   const f = {};
   const photos = [];
   for (const [k, v] of form.entries()) {
-    if (k === "cf-turnstile-response" || k === "company") continue;
+    if (k === "cf-turnstile-response" || k === "company" || typeof v !== "string") continue;
     if (k === "photo") {
       const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(v));
       if (m && m[2].length <= MAX_PHOTO_B64 && photos.length < MAX_PHOTOS) {
@@ -95,4 +95,14 @@ function json(body, status = 200) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
+}
+
+// Plain HTML form posts (script didn't load) get a page back instead of JSON.
+export async function onRequestPost(ctx) {
+  const res = await handle(ctx);
+  const h = ctx.request.headers;
+  const isPage = h.get("Sec-Fetch-Mode") === "navigate" || (h.get("Accept") || "").includes("text/html");
+  if (!isPage) return res;
+  const loc = res.ok ? "/sell-my-car-bc/thank-you/" : "/form-error/";
+  return new Response(null, { status: 303, headers: { Location: loc, "Cache-Control": "no-store" } });
 }

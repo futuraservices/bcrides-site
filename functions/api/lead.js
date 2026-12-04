@@ -15,7 +15,7 @@
 const REQUIRED = ["first_name", "last_name", "phone", "email", "city", "vehicle", "credit", "employment", "income", "consent_contact", "consent_credit"];
 const MAX = 400;
 
-export async function onRequestPost({ request, env }) {
+async function handle({ request, env }) {
   let form;
   try {
     form = await request.formData();
@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
 
   const lead = {};
   for (const [k, v] of form.entries()) {
-    if (k === "cf-turnstile-response" || k === "company") continue;
+    if (k === "cf-turnstile-response" || k === "company" || typeof v !== "string") continue;
     lead[k] = String(v).trim().slice(0, MAX);
   }
   const missing = REQUIRED.filter((k) => !lead[k]);
@@ -113,4 +113,14 @@ function json(body, status = 200) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
+}
+
+// Plain HTML form posts (script didn't load) get a page back instead of JSON.
+export async function onRequestPost(ctx) {
+  const res = await handle(ctx);
+  const h = ctx.request.headers;
+  const isPage = h.get("Sec-Fetch-Mode") === "navigate" || (h.get("Accept") || "").includes("text/html");
+  if (!isPage) return res;
+  const loc = res.ok ? "/thank-you/" : "/form-error/";
+  return new Response(null, { status: 303, headers: { Location: loc, "Cache-Control": "no-store" } });
 }
