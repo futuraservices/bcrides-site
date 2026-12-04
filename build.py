@@ -131,6 +131,9 @@ def analytics():
     cl = SITE.get("clarity_id")
     if cl:
         parts.append(f'''<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{cl}");</script>''')
+    aw = SITE.get("autocorp_widget_id")
+    if aw:
+        parts.append(f'<script src="https://assets.askava.ai/v2/api.js?widgetId={aw}&features=modal,customCta" async defer></script>')
     return "\n".join(parts)
 
 

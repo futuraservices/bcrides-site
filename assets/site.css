@@ -195,3 +195,5 @@ legend { font-family: var(--display); font-weight: 800; font-size: 1.5rem; margi
 .legal { font-size: .8rem; color: #A39B95; border-top: 1px solid #3D3735; padding-top: 1rem; margin: 0 0 .6rem; }
 .btn { white-space: nowrap; }
 @media (max-width: 600px) { .topbar .wrap { font-size: .8rem; } .topbar .tb-text, .topbar span { display: none; } .hero-actions .btn { text-align: center; } }
+
+.ava-card { padding: 1rem; min-height: 520px; }
