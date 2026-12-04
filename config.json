@@ -80,6 +80,18 @@
     {
       "name": "Self-employed and seasonal workers",
       "path": "/car-loans-self-employed-seasonal-workers/"
+    },
+    {
+      "name": "Can't afford your car payment",
+      "path": "/cant-afford-car-payment-bc/"
+    },
+    {
+      "name": "Voluntary surrender vs. repossession",
+      "path": "/voluntary-surrender-vs-repossession-bc/"
+    },
+    {
+      "name": "Negative equity car loans",
+      "path": "/negative-equity-car-loan-bc/"
     }
   ],
   "autocorp_widget_id": "f9e6c382224b"

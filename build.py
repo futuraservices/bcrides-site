@@ -61,6 +61,7 @@ def nav(current):
             (c["name"], c["path"]) for c in SITE["cities"]
         ] + [("All Northwest BC", "/bad-credit-car-loans-bc/")]),
         ("Guides", "/guides/", [(g["name"], g["path"]) for g in SITE["guides"]] + [("All guides", "/guides/")]),
+        ("Sell your vehicle", "/sell-my-car-bc/", [("Get an offer", "/sell-my-car-bc/#offer"), ("Can't afford your payment?", "/cant-afford-car-payment-bc/"), ("Surrender vs. repossession", "/voluntary-surrender-vs-repossession-bc/"), ("Negative equity", "/negative-equity-car-loan-bc/")]),
         ("About", "/about/", [("Meet Stuart", "/about/#stuart"), ("FAQ", "/faq/"), ("Contact", "/about/#contact")]),
     ]
     out = []
@@ -157,7 +158,7 @@ def footer():
       <p><a href="tel:{d['phone_e164']}">{d['phone']}</a><br>{esc(d['street'])}, {d['city']}, BC {d['postal']}</p></div>
     <div><h3>Car loans by community</h3><ul>{cities}</ul></div>
     <div><h3>Guides</h3><ul>{guides}</ul></div>
-    <div><h3>BC Rides</h3><ul><li><a href="/get-pre-approved/">Get pre-approved</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
+    <div><h3>BC Rides</h3><ul><li><a href="/get-pre-approved/">Get pre-approved</a></li><li><a href="/sell-my-car-bc/">Sell your vehicle</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
   </div>
   <p class="legal">BC Rides is a financing program of <strong>{esc(d['legal_name'])}</strong>, a registered motor dealer in British Columbia, D# {d['dealer_number']}. {esc(d['street'])}, {d['city']}, BC {d['postal']}. All financing is on approved credit (OAC). Approval, interest rate (APR), term and down payment depend on the lender's review of your application; approval is not guaranteed. A credit application requires a credit check, which may affect your credit score. We will tell you the APR and total cost of borrowing before you sign anything.</p>
   <p class="legal">&copy; {SITE['year']} {esc(d['legal_name'])}. BC Rides and the BC Rides logo are used by {esc(d['legal_name'])}.</p>

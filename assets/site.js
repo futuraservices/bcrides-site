@@ -71,3 +71,75 @@
   });
   show(0, true);
 })();
+
+/* BC Rides — sell-your-vehicle offer form */
+(function () {
+  var form = document.getElementById('sellform');
+  if (!form) return;
+  var err = form.querySelector('.form-error');
+  var photos = [];
+  var q = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+    var h = form.querySelector('input[name="' + k + '"]'); if (h && q.get(k)) h.value = q.get(k);
+  });
+  var ref = form.querySelector('input[name="referrer"]'); if (ref) ref.value = document.referrer || '';
+
+  // Show loan questions only when there's a loan.
+  var loan = form.querySelector('.loan-fields');
+  function syncLoan() {
+    var v = (form.querySelector('[name=owe]:checked') || {}).value;
+    var on = v === 'Yes' || v === 'Not sure';
+    loan.hidden = !on;
+    loan.querySelectorAll('[data-req]').forEach(function (el) { el.required = on; });
+  }
+  form.querySelectorAll('[name=owe]').forEach(function (r) { r.addEventListener('change', syncLoan); });
+  syncLoan();
+
+  // Resize photos in the browser so the email stays small.
+  var input = form.querySelector('#photos'), list = form.querySelector('.photo-list');
+  function resize(file) {
+    return new Promise(function (ok) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var max = 1600, w = img.width, h = img.height, s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ok(null); };
+      img.src = url;
+    });
+  }
+  if (input) input.addEventListener('change', function () {
+    var files = [].slice.call(input.files || []).slice(0, 4);
+    Promise.all(files.map(resize)).then(function (out) {
+      photos = out.filter(Boolean);
+      list.textContent = photos.length ? photos.length + ' photo' + (photos.length > 1 ? 's' : '') + ' ready' + ((input.files.length > 4) ? ' (first 4 kept)' : '') : '';
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
+    var fd = new FormData(form); fd.delete('photos_input');
+    photos.forEach(function (p) { fd.append('photo', p); });
+    fetch('/api/sell', { method: 'POST', body: fd })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.j && res.j.error || 'error');
+        var done = false, go = function () { if (!done) { done = true; location.href = '/sell-my-car-bc/thank-you/'; } };
+        if (window.gtag) {
+          gtag('event', 'generate_lead', { form: 'sell_vehicle', transport_type: 'beacon', event_callback: go });
+          setTimeout(go, 1200);
+        } else go();
+      })
+      .catch(function (x) {
+        btn.disabled = false; btn.textContent = 'Get my offer';
+        err.textContent = x.message === 'turnstile'
+          ? 'Please complete the security check and try again.'
+          : 'Something went wrong sending your details. Please call 250-635-7187 and ask for Stuart.';
+      });
+  });
+})();
