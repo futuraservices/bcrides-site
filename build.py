@@ -165,6 +165,16 @@ def footer():
 </div></footer>'''
 
 
+def side_card(meta):
+    if meta.get("side") == "sell":
+        head, text, href, label = "Get a free offer", "Tell us about your vehicle and we'll make a no-obligation offer, even if you still owe on it.", "/sell-my-car-bc/#offer", "Get my offer"
+    else:
+        head, text, href, label = "Ready when you are", "Start a no-obligation pre-approval. It won't affect your credit score.", "/get-pre-approved/", "Get pre-approved"
+    d = SITE["dealer"]
+    return (f'<aside class="side-card"><h2>{head}</h2><p>{text}</p><a class="btn btn-block" href="{href}">{label}</a>'
+            f'<p class="small">Prefer to talk? Call <a href="tel:{d["phone_e164"]}">{d["phone"]}</a> and ask for Stuart.</p></aside>')
+
+
 def render(meta, pages_by_path):
     crumbs = breadcrumbs(meta)
     tpl = meta.get("template", "page")
@@ -186,11 +196,9 @@ def render(meta, pages_by_path):
         lede = f'<p class="lede">{meta["lede"]}</p>' if meta.get("lede") else ""
         main = f'''{crumb_html}
 <header class="page-head"><div class="wrap"><h1>{meta.get("h1", meta["title"])}</h1>{lede}
-<p class="head-cta"><a class="btn" href="/get-pre-approved/">Get pre-approved</a></p></div></header>
+<p class="head-cta"><a class="btn" href="{'/sell-my-car-bc/#offer' if meta.get('side') == 'sell' else '/get-pre-approved/'}">{'Get my offer' if meta.get('side') == 'sell' else 'Get pre-approved'}</a></p></div></header>
 <div class="wrap page-body"><article class="prose">{body}</article>
-<aside class="side-card"><h2>Ready when you are</h2><p>Start a no-obligation pre-approval. It won't affect your credit score.</p>
-<a class="btn btn-block" href="/get-pre-approved/">Get pre-approved</a>
-<p class="small">Prefer to talk? Call <a href="tel:{SITE["dealer"]["phone_e164"]}">{SITE["dealer"]["phone"]}</a> and ask for Stuart.</p></aside></div>
+{side_card(meta)}</div>
 {cta_band()}'''
     elif tpl == "form":
         main = body
