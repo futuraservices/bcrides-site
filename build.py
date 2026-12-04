@@ -140,7 +140,7 @@ def analytics():
 def cta_band():
     return f'''<section class="cta-band"><div class="wrap">
   <div><h2>Find out what you qualify for</h2>
-  <p>Two minutes, no obligation. Stuart reviews every application himself and calls you back.</p></div>
+  <p>A few minutes, no obligation, no impact on your credit score. Stuart reviews every application himself.</p></div>
   <div class="cta-actions"><a class="btn" href="/get-pre-approved/">Get pre-approved</a>
   <a class="btn btn-ghost" href="tel:{SITE['dealer']['phone_e164']}">Call {SITE['dealer']['phone']}</a></div>
 </div></section>'''
@@ -187,7 +187,7 @@ def render(meta, pages_by_path):
 <header class="page-head"><div class="wrap"><h1>{meta.get("h1", meta["title"])}</h1>{lede}
 <p class="head-cta"><a class="btn" href="/get-pre-approved/">Get pre-approved</a></p></div></header>
 <div class="wrap page-body"><article class="prose">{body}</article>
-<aside class="side-card"><h2>Ready when you are</h2><p>Start a no-obligation pre-approval. It takes about two minutes.</p>
+<aside class="side-card"><h2>Ready when you are</h2><p>Start a no-obligation pre-approval. It won't affect your credit score.</p>
 <a class="btn btn-block" href="/get-pre-approved/">Get pre-approved</a>
 <p class="small">Prefer to talk? Call <a href="tel:{SITE["dealer"]["phone_e164"]}">{SITE["dealer"]["phone"]}</a> and ask for Stuart.</p></aside></div>
 {cta_band()}'''
