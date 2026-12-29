@@ -1,98 +1,207 @@
 {
-  "base_url": "https://bcrides.com",
-  "year": 2026,
-  "ga4_id": "G-LD5CLTKFBZ",
-  "clarity_id": "zmfod4rcm5",
-  "turnstile_site_key": "0x4AAAAAAGbqt5mnQ7SxTBBC",
-  "dealer": {
-    "legal_name": "Terrace Chrysler Ltd.",
-    "dealer_number": "5958",
-    "street": "4916 Highway 16 W",
-    "city": "Terrace",
-    "postal": "V8G 1L8",
-    "phone": "250-635-7187",
-    "phone_e164": "+12506357187",
-    "website": "https://www.terracechrysler.com/"
+ "base_url": "https://bcrides.com",
+ "year": 2026,
+ "ga4_id": "G-LD5CLTKFBZ",
+ "clarity_id": "zmfod4rcm5",
+ "turnstile_site_key": "0x4AAAAAAGbqt5mnQ7SxTBBC",
+ "dealer": {
+  "legal_name": "Terrace Chrysler Ltd.",
+  "dealer_number": "5958",
+  "street": "4916 Highway 16 W",
+  "city": "Terrace",
+  "postal": "V8G 1L8",
+  "phone": "250-635-7187",
+  "phone_e164": "+12506357187",
+  "website": "https://www.terracechrysler.com/"
+ },
+ "cities": [
+  {
+   "name": "Terrace",
+   "path": "/bad-credit-car-loans-terrace/"
   },
-  "cities": [
-    {
-      "name": "Terrace",
-      "path": "/bad-credit-car-loans-terrace/"
-    },
-    {
-      "name": "Kitimat",
-      "path": "/bad-credit-car-loans-kitimat/"
-    },
-    {
-      "name": "Prince Rupert",
-      "path": "/bad-credit-car-loans-prince-rupert/"
-    },
-    {
-      "name": "Smithers",
-      "path": "/bad-credit-car-loans-smithers/"
-    },
-    {
-      "name": "The Hazeltons",
-      "path": "/bad-credit-car-loans-hazelton/"
-    },
-    {
-      "name": "Nass Valley",
-      "path": "/bad-credit-car-loans-nass-valley/"
-    },
-    {
-      "name": "Haida Gwaii",
-      "path": "/bad-credit-car-loans-haida-gwaii/"
-    },
-    {
-      "name": "Burns Lake",
-      "path": "/bad-credit-car-loans-burns-lake/"
-    }
-  ],
-  "guides": [
-    {
-      "name": "How to get a car loan with bad credit",
-      "path": "/how-to-get-a-car-loan-with-bad-credit-bc/"
-    },
-    {
-      "name": "What you need to get approved",
-      "path": "/car-loan-requirements-bc/"
-    },
-    {
-      "name": "Bad credit car loan interest rates",
-      "path": "/bad-credit-car-loan-interest-rates-bc/"
-    },
-    {
-      "name": "Rebuild your credit with a car loan",
-      "path": "/rebuild-credit-with-a-car-loan/"
-    },
-    {
-      "name": "Car loans after a consumer proposal or bankruptcy",
-      "path": "/car-loan-after-consumer-proposal-or-bankruptcy/"
-    },
-    {
-      "name": "First car loan with no credit",
-      "path": "/first-car-loan-no-credit/"
-    },
-    {
-      "name": "Car loans for newcomers to Canada",
-      "path": "/newcomer-car-loans-bc/"
-    },
-    {
-      "name": "Self-employed and seasonal workers",
-      "path": "/car-loans-self-employed-seasonal-workers/"
-    },
-    {
-      "name": "Can't afford your car payment",
-      "path": "/cant-afford-car-payment-bc/"
-    },
-    {
-      "name": "Voluntary surrender vs. repossession",
-      "path": "/voluntary-surrender-vs-repossession-bc/"
-    },
-    {
-      "name": "Negative equity car loans",
-      "path": "/negative-equity-car-loan-bc/"
-    }
-  ],
-  "autocorp_widget_id": "f9e6c382224b"
+  {
+   "name": "Kitimat",
+   "path": "/bad-credit-car-loans-kitimat/"
+  },
+  {
+   "name": "Prince Rupert",
+   "path": "/bad-credit-car-loans-prince-rupert/"
+  },
+  {
+   "name": "Smithers",
+   "path": "/bad-credit-car-loans-smithers/"
+  },
+  {
+   "name": "The Hazeltons",
+   "path": "/bad-credit-car-loans-hazelton/"
+  },
+  {
+   "name": "Nass Valley",
+   "path": "/bad-credit-car-loans-nass-valley/"
+  },
+  {
+   "name": "Haida Gwaii",
+   "path": "/bad-credit-car-loans-haida-gwaii/"
+  },
+  {
+   "name": "Burns Lake",
+   "path": "/bad-credit-car-loans-burns-lake/"
+  }
+ ],
+ "guides": [
+  {
+   "name": "How to get a car loan with bad credit",
+   "path": "/how-to-get-a-car-loan-with-bad-credit-bc/",
+   "group": "Getting approved",
+   "nav": true,
+   "blurb": "The step-by-step process and what improves your odds."
+  },
+  {
+   "name": "What you need to get approved",
+   "path": "/car-loan-requirements-bc/",
+   "group": "Getting approved",
+   "nav": true,
+   "blurb": "Documents, income and what lenders check."
+  },
+  {
+   "name": "Does pre-approval affect your credit score?",
+   "path": "/does-pre-approval-affect-credit-score/",
+   "group": "Getting approved",
+   "nav": true,
+   "blurb": "Soft vs. hard credit checks, and how to shop smart."
+  },
+  {
+   "name": "Guaranteed approval car loans: what's real",
+   "path": "/guaranteed-approval-car-loans-bc/",
+   "group": "Getting approved",
+   "blurb": "What those ads really mean, and red flags."
+  },
+  {
+   "name": "No money down car loans",
+   "path": "/no-down-payment-car-loans-bc/",
+   "group": "Getting approved",
+   "blurb": "When $0 down works and what it costs you."
+  },
+  {
+   "name": "Getting a car loan with a co-signer",
+   "path": "/car-loan-co-signer-bc/",
+   "group": "Getting approved",
+   "blurb": "How co-signing works and what it means for them."
+  },
+  {
+   "name": "Low income car loans",
+   "path": "/low-income-car-loans-bc/",
+   "group": "Your situation",
+   "nav": true,
+   "blurb": "What income counts and how much vehicle fits."
+  },
+  {
+   "name": "Disability and pension income",
+   "path": "/car-loan-disability-pension-income-bc/",
+   "group": "Your situation",
+   "blurb": "CPP-D, PWD, OAS and pensions as loan income."
+  },
+  {
+   "name": "First Nations car financing",
+   "path": "/first-nations-car-financing-bc/",
+   "group": "Your situation",
+   "nav": true,
+   "blurb": "Approval, tax-exempt income and status card savings."
+  },
+  {
+   "name": "First car loan with no credit",
+   "path": "/first-car-loan-no-credit/",
+   "group": "Your situation",
+   "blurb": "Getting approved without a credit history."
+  },
+  {
+   "name": "Car loans for newcomers to Canada",
+   "path": "/newcomer-car-loans-bc/",
+   "group": "Your situation",
+   "blurb": "Car loans for PRs, work permit holders and students."
+  },
+  {
+   "name": "Self-employed and seasonal workers",
+   "path": "/car-loans-self-employed-seasonal-workers/",
+   "group": "Your situation",
+   "blurb": "Proving income that isn't a regular pay stub."
+  },
+  {
+   "name": "Car loans with collections",
+   "path": "/car-loan-with-collections-bc/",
+   "group": "Credit problems",
+   "blurb": "How lenders view collections and what to do first."
+  },
+  {
+   "name": "Car loans after a consumer proposal or bankruptcy",
+   "path": "/car-loan-after-consumer-proposal-or-bankruptcy/",
+   "group": "Credit problems",
+   "nav": true,
+   "blurb": "When you can borrow again, and how."
+  },
+  {
+   "name": "How long bad credit stays on your report",
+   "path": "/how-long-bad-credit-stays-on-report-canada/",
+   "group": "Credit problems",
+   "blurb": "The timeline for late payments, proposals and more."
+  },
+  {
+   "name": "Rebuild your credit with a car loan",
+   "path": "/rebuild-credit-with-a-car-loan/",
+   "group": "Credit problems",
+   "blurb": "Turn your next vehicle into a better score."
+  },
+  {
+   "name": "The real cost of buying a used vehicle",
+   "path": "/cost-of-buying-a-used-car-bc/",
+   "group": "Costs and taxes",
+   "nav": true,
+   "blurb": "GST, PST, ICBC and running costs, with a tax calculator."
+  },
+  {
+   "name": "Status card vehicle tax exemption",
+   "path": "/status-card-vehicle-tax-exemption-bc/",
+   "group": "Costs and taxes",
+   "nav": true,
+   "blurb": "How to make sure the PST and GST exemption applies."
+  },
+  {
+   "name": "Bad credit car loan interest rates",
+   "path": "/bad-credit-car-loan-interest-rates-bc/",
+   "group": "Costs and taxes",
+   "blurb": "How APR works and how to lower your cost."
+  },
+  {
+   "name": "Car title loans in BC",
+   "path": "/car-title-loans-bc/",
+   "group": "Costs and taxes",
+   "blurb": "Costs, BC rules and safer options."
+  },
+  {
+   "name": "Can't afford your car payment",
+   "path": "/cant-afford-car-payment-bc/",
+   "group": "Payment trouble",
+   "blurb": "Your options, and what each does to your credit."
+  },
+  {
+   "name": "Voluntary surrender vs. repossession",
+   "path": "/voluntary-surrender-vs-repossession-bc/",
+   "group": "Payment trouble",
+   "blurb": "How BC's seize-or-sue rule works."
+  },
+  {
+   "name": "Negative equity car loans",
+   "path": "/negative-equity-car-loan-bc/",
+   "group": "Payment trouble",
+   "blurb": "Owing more than your vehicle is worth."
+  }
+ ],
+ "autocorp_widget_id": "f9e6c382224b",
+ "guide_groups": [
+  "Getting approved",
+  "Your situation",
+  "Credit problems",
+  "Costs and taxes",
+  "Payment trouble"
+ ]
 }

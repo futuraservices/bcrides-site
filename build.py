@@ -68,7 +68,7 @@ def nav(current):
         ("Car Loans", "/bad-credit-car-loans-bc/", [
             (c["name"], c["path"]) for c in SITE["cities"]
         ] + [("All Northwest BC", "/bad-credit-car-loans-bc/")]),
-        ("Guides", "/guides/", [(g["name"], g["path"]) for g in SITE["guides"]] + [("All guides", "/guides/")]),
+        ("Guides", "/guides/", [(g["name"], g["path"]) for g in SITE["guides"] if g.get("nav")] + [("All guides", "/guides/")]),
         ("Sell your vehicle", "/sell-my-car-bc/", [("Get an offer", "/sell-my-car-bc/#offer"), ("Can't afford your payment?", "/cant-afford-car-payment-bc/"), ("Surrender vs. repossession", "/voluntary-surrender-vs-repossession-bc/"), ("Negative equity", "/negative-equity-car-loan-bc/")]),
         ("About", "/about/", [("Meet Stuart", "/about/#stuart"), ("FAQ", "/faq/"), ("Contact", "/about/#contact")]),
     ]
@@ -158,7 +158,7 @@ def cta_band():
 def footer():
     d = SITE["dealer"]
     cities = "".join(f'<li><a href="{c["path"]}">{esc(c["name"])}</a></li>' for c in SITE["cities"])
-    guides = "".join(f'<li><a href="{g["path"]}">{esc(g["name"])}</a></li>' for g in SITE["guides"])
+    guides = "".join(f'<li><a href="{g["path"]}">{esc(g["name"])}</a></li>' for g in SITE["guides"] if g.get("nav")) + '<li><a href="/guides/">All guides</a></li>'
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="foot-grid">
     <div><img src="/assets/img/logo-reverse-600.png" width="300" height="41" alt="BC Rides">
@@ -171,6 +171,16 @@ def footer():
   <p class="legal">BC Rides is a financing program of <strong>{esc(d['legal_name'])}</strong>, a registered motor dealer in British Columbia, D# {d['dealer_number']}. {esc(d['street'])}, {d['city']}, BC {d['postal']}. All financing is on approved credit (OAC). Approval, interest rate (APR), term and down payment depend on the lender's review of your application; approval is not guaranteed. A credit application requires a credit check, which may affect your credit score. We will tell you the APR and total cost of borrowing before you sign anything.</p>
   <p class="legal">&copy; {SITE['year']} {esc(d['legal_name'])}. BC Rides and the BC Rides logo are used by {esc(d['legal_name'])}.</p>
 </div></footer>'''
+
+
+def guides_index():
+    out = []
+    for grp in SITE.get("guide_groups", []):
+        cards = "".join(f'<a class="card" href="{g["path"]}"><h3>{esc(g["name"])}</h3><p>{esc(g.get("blurb", ""))}</p></a>'
+                        for g in SITE["guides"] if g.get("group") == grp)
+        if cards:
+            out.append(f'<h2>{esc(grp)}</h2>\n<div class="grid-3 guide-grid">{cards}</div>')
+    return "\n".join(out)
 
 
 def side_card(meta):
@@ -191,6 +201,8 @@ def render(meta, pages_by_path):
     url = BASE + meta["path"]
     robots = '<meta name="robots" content="noindex, follow">' if meta.get("noindex") else ""
     body = meta["body"]
+    if "{{GUIDES_INDEX}}" in body:
+        body = body.replace("{{GUIDES_INDEX}}", guides_index())
     tk = SITE.get("turnstile_site_key")
     body = body.replace("{{TURNSTILE}}", (
         f'<div class="cf-turnstile" data-sitekey="{tk}"></div>'

@@ -1,0 +1,122 @@
+<!--meta
+title: PST on Used Cars in BC + Total Cost Calculator (2026) | BC Rides
+description: What a used vehicle really costs in BC: GST and PST from a dealer vs 12% PST on a private sale, Black Book value, trade-ins, ICBC insurance and running costs in Northwest BC.
+path: /cost-of-buying-a-used-car-bc/
+h1: The real cost of buying a used vehicle in BC
+crumb: Cost of buying a used car
+crumbs: Guides|/guides/
+lede: Sticker price is only the start. Here's what you'll pay in tax, ICBC and running costs, and a calculator to estimate the tax on your deal.
+-->
+<div class="answer"><p><strong>Quick answer:</strong> From a BC dealer you pay 5% GST plus 7% PST on most used vehicles under $55,000 (12% combined), and the PST rate steps up above that. In a private sale there's no GST, but you pay 12% PST when you register with ICBC, charged on the purchase price or the vehicle's Canadian Black Book average wholesale value, whichever is higher. A trade-in lowers the taxable amount. On top of tax, budget for ICBC insurance and plates, fuel, winter tires and maintenance.</p></div>
+
+<h2>Tax when you buy from a dealer</h2>
+<p>A registered BC motor dealer charges GST and PST on the bill of sale. PST on passenger vehicles is tiered by price:</p>
+<table>
+<tr><th>Purchase price (passenger vehicle, not a ZEV)</th><th>PST</th><th>GST</th></tr>
+<tr><td>Under $55,000</td><td>7%</td><td>5%</td></tr>
+<tr><td>$55,000 to $55,999.99</td><td>8%</td><td>5%</td></tr>
+<tr><td>$56,000 to $56,999.99</td><td>9%</td><td>5%</td></tr>
+<tr><td>$57,000 to $124,999.99</td><td>10%</td><td>5%</td></tr>
+<tr><td>$125,000 to $149,999.99</td><td>15%</td><td>5%</td></tr>
+<tr><td>$150,000 and over</td><td>20%</td><td>5%</td></tr>
+</table>
+<ul>
+<li><strong>Trade-ins:</strong> the PST rate is set on the price <em>before</em> your trade-in, then tax is charged on the price <em>after</em> the trade-in is deducted. A trade-in can save you hundreds or thousands in tax.</li>
+<li><strong>Documentation fees</strong> are part of the purchase price, so they're taxed too.</li>
+<li><strong>Zero-emission vehicles</strong> (battery electric, hydrogen and approved plug-in hybrids) have higher thresholds: the 7% rate applies up to $75,000.</li>
+<li><strong>Trucks over three-quarter ton</strong> and other non-passenger vehicles pay a flat 7% PST from a dealer at any price.</li>
+</ul>
+
+<h2>Tax on a private sale</h2>
+<p>When you buy from a private seller, there's no GST. You pay PST at ICBC when you register the vehicle:</p>
+<ul>
+<li><strong>12% PST</strong> on passenger vehicles under $125,000 (15% from $125,000 and 20% from $150,000).</li>
+<li>It's charged on the <strong>greater of the price you paid or the Canadian Black Book average wholesale value</strong>. A "great deal" on a truck can still be taxed on its book value.</li>
+<li>If the vehicle is worth less because of damage or needed repairs, you can get a <strong>Motor Vehicle Appraisal (FIN 320)</strong> from a licensed dealer or appraiser. If both the appraisal and your price are below book value, PST is charged on the higher of those two.</li>
+<li>Vehicles gifted between close family (spouse, parent, child, grandparent, grandchild, sibling and some in-laws) can be exempt if tax was already paid.</li>
+</ul>
+<p>Compare the two carefully: 12% PST on Black Book value in a private sale can cost about the same as GST plus PST at a dealer, and a dealer sale can include a trade-in credit, financing and a safety inspection.</p>
+
+<h2>BC used vehicle tax calculator</h2>
+<div class="calc" id="pst-calc">
+<div class="calc-grid">
+<label>Where are you buying?
+<select id="pc-type"><option value="dealer">From a dealer</option><option value="private">Private sale</option></select></label>
+<label>Purchase price ($)<input id="pc-price" type="number" min="0" step="100" value="25000" inputmode="numeric"></label>
+<label>Trade-in value ($)<input id="pc-trade" type="number" min="0" step="100" value="0" inputmode="numeric"></label>
+<label id="pc-bb-wrap" hidden>Black Book average wholesale value ($)<input id="pc-bb" type="number" min="0" step="100" value="0" inputmode="numeric"></label>
+</div>
+<div class="calc-out" aria-live="polite">
+<p>PST: <strong id="pc-pst">$0</strong> <span id="pc-rate" class="small"></span></p>
+<p>GST: <strong id="pc-gst">$0</strong></p>
+<p>Price plus tax, after trade-in: <strong id="pc-total">$0</strong></p>
+</div>
+<p class="small">Estimate only, for passenger vehicles that aren't zero-emission. ICBC and your dealer calculate the final amount.</p>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var f=function(n){return '$'+Math.round(n).toLocaleString('en-CA')};
+  function rate(p,type){
+    if(type==='private'){return p>=150000?0.20:p>=125000?0.15:0.12;}
+    return p>=150000?0.20:p>=125000?0.15:p>=57000?0.10:p>=56000?0.09:p>=55000?0.08:0.07;
+  }
+  function run(){
+    var type=$('pc-type').value, price=+$('pc-price').value||0, trade=+$('pc-trade').value||0, bb=+$('pc-bb').value||0;
+    $('pc-bb-wrap').hidden = type!=='private';
+    var base = type==='private' ? Math.max(price,bb) : price;
+    var r = rate(base,type);
+    var taxable = Math.max(base-trade,0);
+    var pst = taxable*r, gst = type==='dealer' ? Math.max(price-trade,0)*0.05 : 0;
+    $('pc-pst').textContent=f(pst); $('pc-rate').textContent='('+Math.round(r*100)+'% on '+f(taxable)+')';
+    $('pc-gst').textContent=f(gst); $('pc-total').textContent=f(Math.max(price-trade,0)+pst+gst);
+  }
+  ['pc-type','pc-price','pc-trade','pc-bb'].forEach(function(i){$(i).addEventListener('input',run)});
+  run();
+})();
+</script>
+<p>Need to finance the total? <a href="/get-pre-approved/">See what you qualify for</a>. It won't affect your credit score.</p>
+
+<h2>ICBC insurance and plates</h2>
+<p>Every vehicle on the road in BC needs ICBC Basic Autoplan insurance, which you buy with your licence plates through an Autoplan broker. What you pay depends on the vehicle, how you use it, where you live and your driving record. Optional coverage like collision and comprehensive costs extra, and most lenders require it on a financed vehicle. Get a quote from a broker in Terrace, Kitimat, Prince Rupert or Smithers <em>before</em> you sign, so the insurance doesn't break your budget.</p>
+
+<h2>Running costs to budget for in Northwest BC</h2>
+<ul>
+<li><strong>Winter tires:</strong> required on designated BC highways from October 1 to April 30 on most routes (March 31 on some lower-snowfall highways), and every highway in northern BC is designated. Highway 16 and Highway 37 drivers need a real winter set.</li>
+<li><strong>Fuel:</strong> long distances between communities add up. A truck that's thirsty around town gets expensive on a Terrace-to-Prince Rupert commute.</li>
+<li><strong>Maintenance:</strong> oil changes, brakes, a block heater and a battery that starts at -20&deg;C.</li>
+<li><strong>Depreciation:</strong> the vehicle loses value every year, which matters if you trade it in early.</li>
+<li><strong>Interest:</strong> on a bad credit loan, the cost of borrowing can be a big part of the total. See <a href="/bad-credit-car-loan-interest-rates-bc/">how APR works</a>.</li>
+</ul>
+
+<h2>Total-cost checklist</h2>
+<ol>
+<li>Price of the vehicle, plus documentation fees</li>
+<li>GST and PST, or 12% PST on a private sale</li>
+<li>Minus your trade-in</li>
+<li>ICBC insurance and plates, and any optional coverage your lender requires</li>
+<li>Winter tires if the vehicle doesn't come with them</li>
+<li>Monthly loan payment and the total cost of borrowing</li>
+<li>Fuel and maintenance for your real commute</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much is PST on a used car in BC?</summary>
+<div><p>From a dealer, PST is 7% on most used passenger vehicles under $55,000, plus 5% GST. In a private sale it's 12% PST, with no GST, charged on the greater of the price or the Black Book average wholesale value.</p></div></details>
+<details class="faq"><summary>Do I pay GST on a used car in BC?</summary>
+<div><p>You pay 5% GST when you buy from a GST-registered dealer. Private sales between individuals don't have GST.</p></div></details>
+<details class="faq"><summary>Why is ICBC charging PST on more than I paid?</summary>
+<div><p>On private sales, PST is charged on the greater of your price or the Canadian Black Book average wholesale value. If the vehicle is worth less because of its condition, an appraisal on form FIN 320 can lower the taxable amount.</p></div></details>
+<details class="faq"><summary>Does a trade-in reduce the tax in BC?</summary>
+<div><p>Yes. The trade-in value is deducted before tax is calculated. At a dealer, the PST rate band is based on the price before the trade-in.</p></div></details>
+<details class="faq"><summary>Can I finance the taxes and fees?</summary>
+<div><p>Often, yes. Many lenders let you include tax and fees in the loan, on approved credit. Rolling them in raises what you owe, so a down payment or trade-in helps keep the loan in line with the vehicle's value.</p></div></details>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www2.gov.bc.ca/assets/gov/taxes/sales-taxes/publications/pst-308-vehicles.pdf" rel="nofollow">Province of BC, Bulletin PST 308: PST on Vehicles (revised August 2026)</a></li>
+<li><a href="https://www2.gov.bc.ca/assets/gov/taxes/sales-taxes/publications/pst-116-motor-vehicle-dealers-leasing-companies.pdf" rel="nofollow">Province of BC, Bulletin PST 116: Motor Vehicle Dealers and Leasing Companies (revised April 2026)</a></li>
+<li><a href="https://www.icbc.com/vehicle-registration/buy-vehicle/pst-vehicles" rel="nofollow">ICBC: PST on vehicles</a></li>
+<li><a href="https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes" rel="nofollow">Province of BC: Designated winter tire and chain routes</a></li>
+</ul>
+<p class="note">This guide is general information, not tax, financial or legal advice. Tax rules change; confirm the amount with your dealer or ICBC. Financing is on approved credit.</p>
