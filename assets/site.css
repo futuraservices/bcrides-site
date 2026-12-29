@@ -203,6 +203,7 @@ legend { font-family: var(--display); font-weight: 800; font-size: 1.5rem; margi
 .calc { background: var(--sand); border-radius: var(--radius); padding: 1.2rem; margin: 0 0 1.5rem; }
 .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
 @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+.calc label[hidden] { display: none; }
 .calc label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .95rem; }
 .calc input, .calc select { font: inherit; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .calc-out { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
